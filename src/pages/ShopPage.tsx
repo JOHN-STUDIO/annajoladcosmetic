@@ -46,9 +46,14 @@ export default function ShopPage() {
             ))}
           </div>
 
-          <p className="mt-6 text-sm text-muted" aria-live="polite">
-            {visible.length} product{visible.length === 1 ? '' : 's'}
-            {active !== 'All' ? ` in ${active}` : ''}
+          <p className="mt-6 text-burgundy-700 font-medium text-sm sm:text-base leading-relaxed">
+            {active === 'Creams'
+              ? 'Buy 4 and get a free gift'
+              : active === 'Lip Care'
+              ? 'Buy in 4s, 7s, and 12s and get free gifts. The bigger the purchase, the better the free gift'
+              : active === 'Soaps'
+              ? 'Buy 6 soaps and get one free'
+              : `${visible.length} product${visible.length === 1 ? '' : 's'}`}
           </p>
 
           {active === 'Creams' || active === 'Lip Care' ? (

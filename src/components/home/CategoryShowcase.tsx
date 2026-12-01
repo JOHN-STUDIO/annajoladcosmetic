@@ -20,6 +20,15 @@ export default function CategoryShowcase() {
         <div className="mt-10 grid gap-5 min-[480px]:mt-14 min-[480px]:gap-8 md:grid-cols-3">
           {categories.map((category, index) => {
             const count = products.filter((product) => product.category === category).length
+            // Promotional offer text per category
+            let offerText = ''
+            if (category === 'Lip Care') {
+              offerText = 'Buy in 4s, 7s, and 12s and get free gifts. The bigger the purchase, the better the free gift'
+            } else if (category === 'Soaps') {
+              offerText = 'Buy 6 soaps and get one free'
+            } else if (category === 'Creams') {
+              offerText = 'Buy 4 and get a free gift'
+            }
             return (
               <Reveal key={category} delay={index * 80}>
                 <article className="flex h-full flex-col rounded-[8px] border border-line bg-bone-50 p-8 shadow-card transition-shadow duration-300 hover:shadow-lift">
@@ -28,6 +37,9 @@ export default function CategoryShowcase() {
                   </h3>
                   <p className="mt-2 text-sm text-muted">
                     {count} product{count === 1 ? '' : 's'}
+                  </p>
+                  <p className="mt-3 text-sm font-medium">
+                    {offerText}
                   </p>
                   <div className="mt-auto pt-8">
                     <Button
