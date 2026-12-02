@@ -46,15 +46,17 @@ export default function ShopPage() {
             ))}
           </div>
 
-          <p className="mt-6 text-burgundy-700 font-medium text-sm sm:text-base leading-relaxed">
-            {active === 'Creams'
-              ? 'Buy 4 and get a free gift'
-              : active === 'Lip Care'
-              ? 'Buy in 4s, 7s, and 12s and get free gifts. The bigger the purchase, the better the free gift'
-              : active === 'Soaps'
-              ? 'Buy 6 soaps and get one free'
-              : `${visible.length} product${visible.length === 1 ? '' : 's'}`}
-          </p>
+          <div className="mt-8 rounded-[8px] border border-line bg-bone-200 px-6 py-4 border-l-4 border-burgundy-700">
+            <p className="text-burgundy-700 font-medium text-lg sm:text-xl leading-relaxed">
+              {active === 'Creams'
+                ? 'Buy 4 and get a free gift'
+                : active === 'Lip Care'
+                ? 'Buy in 4s, 7s, and 12s and get free gifts. The bigger the purchase, the better the free gift'
+                : active === 'Soaps'
+                ? 'Buy 6 soaps and get one free'
+                : `${visible.length} product${visible.length === 1 ? '' : 's'}`}
+            </p>
+          </div>
 
           {active === 'Creams' || active === 'Lip Care' ? (
             // Creams & Lip Care are presented in their sub-sections, in order.

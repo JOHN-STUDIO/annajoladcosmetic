@@ -62,6 +62,7 @@ export const imageDimensions: Record<string, ImageSize> = {
   "/images/products/sugar-rush.jpeg": { width: 1080, height: 810 },
   "/images/products/turmeric-goat-milk-soap.jpeg": { width: 1080, height: 728 },
   "/images/products/yummy-brownie.jpeg": { width: 767, height: 864 },
+  "/images/ribbon-tag.png": { width: 735, height: 601 },
 }
 
 /** Dimensions of a picture in /public, or undefined if it isn't catalogued. */

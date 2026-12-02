@@ -69,6 +69,15 @@ export default function ProductCard({ product }: ProductCardProps) {
               className="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             />
           )}
+
+          {/* Ribbon tag image — shown on all categories except Perfume */}
+          {product.category !== 'Perfume' && (
+            <img
+              src="/images/ribbon-tag.png"
+              alt="Ribbon tag"
+              className="absolute -top-2 -left-2 z-20 w-16 h-16 rotate-[-5deg] transform md:w-24 md:h-24 shadow-lg drop-shadow-burgundy pointer-events-none"
+            />
+          )}
         </Link>
 
         {/* Floating "+1" confirmation over the image — one per click, keyed
