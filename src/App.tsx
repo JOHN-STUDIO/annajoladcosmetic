@@ -7,6 +7,7 @@ import ScrollToTop from './components/layout/ScrollToTop'
 import CartDrawer from './components/cart/CartDrawer'
 import CartToast from './components/cart/CartToast'
 import PipelineBanner from './components/layout/PipelineBanner'
+import PipelineAlumniLogos from './components/layout/PipelineAlumniLogos'
 import ChristmasCountdown from './components/layout/ChristmasCountdown'
 import { BackgroundMusic } from './components/layout/ChristmasCountdown'
 import HomePage from './pages/HomePage'
@@ -48,6 +49,7 @@ export default function App() {
         </PageFade>
       </main>
       <PipelineBanner />
+      <PipelineAlumniLogos />
       <Footer />
       <CartDrawer />
       <CartToast />
