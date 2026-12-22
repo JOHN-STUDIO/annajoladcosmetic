@@ -1,5 +1,5 @@
 import type { FaqItem } from '../../types'
-import { ChevronIcon } from '../ui/icons'
+import { PlusIcon, MinusIcon } from '../ui/icons'
 
 interface FAQItemProps {
   item: FaqItem
@@ -35,13 +35,13 @@ export default function FAQItem({ item, isOpen, onToggle }: FAQItemProps) {
           {item.question}
           <span
             aria-hidden="true"
-            className={`grid size-7 shrink-0 place-items-center rounded-full border transition-all duration-200 ${
+            className={`grid size-7 shrink-0 place-items-center rounded-full border transition-colors duration-200 ${
               isOpen
-                ? 'rotate-180 border-burgundy-700 bg-burgundy-700 text-bone-100'
-                : 'border-line text-muted'
+                ? 'border-burgundy-700 bg-burgundy-700 text-bone-50'
+                : 'border-line text-copper'
             }`}
           >
-            <ChevronIcon size={14} />
+            {isOpen ? <MinusIcon size={14} /> : <PlusIcon size={14} />}
           </span>
         </button>
       </h3>

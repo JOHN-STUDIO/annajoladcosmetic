@@ -6,7 +6,7 @@ import { formatNaira } from '../../utils/formatCurrency'
 import Button from '../ui/Button'
 import ProductImage from './ProductImage'
 import ProductImageCarousel from './ProductImageCarousel'
-import { CartIcon, CheckIcon } from '../ui/icons'
+import { CheckIcon } from '../ui/icons'
 
 interface ProductCardProps {
   product: Product
@@ -19,9 +19,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const { add } = useCart()
   const detailsUrl = `/product/${product.id}`
 
-  // Click feedback: loading spinner → "✓ Added" + floating "+1" on the image.
   const [phase, setPhase] = useState<'idle' | 'loading' | 'added'>('idle')
-  // Bumped on every add so the "+1" badge re-animates for repeat clicks.
   const [pulse, setPulse] = useState(0)
   const revertTimer = useRef<number | null>(null)
 
@@ -38,7 +36,6 @@ export default function ProductCard({ product }: ProductCardProps) {
     add(product)
     setPulse((n) => n + 1)
     if (revertTimer.current !== null) window.clearTimeout(revertTimer.current)
-    // Brief spinner so the click always feels answered, then confirm.
     revertTimer.current = window.setTimeout(() => {
       setPhase('added')
       revertTimer.current = window.setTimeout(() => setPhase('idle'), ADDED_STATE_MS)
@@ -46,13 +43,9 @@ export default function ProductCard({ product }: ProductCardProps) {
   }
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[8px] border border-line bg-bone-50 shadow-card transition-shadow duration-300 hover:shadow-lift">
+    <article className="group flex h-full flex-col">
       <div className="relative">
-        <Link to={detailsUrl} aria-label={`View ${product.name}`} className="block overflow-hidden">
-          {/* Fixed 4:5 frame + contain fit → every card image is exactly the
-              same height (the whole photo stays visible on a soft background),
-              so titles/prices/buttons line up across the whole grid. */}
-          {/* Perfumes get a swipeable 2-image carousel; everything else keeps the single image. */}
+        <Link to={detailsUrl} aria-label={`View ${product.name}`} className="block overflow-hidden rounded-[16px] bg-blush-100">
           {product.category === 'Perfume' && product.image2 ? (
             <ProductImageCarousel
               images={[product.image, product.image2]}
@@ -70,18 +63,16 @@ export default function ProductCard({ product }: ProductCardProps) {
             />
           )}
 
-          {/* Ribbon tag image — shown on all categories except Perfume */}
           {product.category !== 'Perfume' && (
             <img
               src="/images/ribbon-tag.png"
-              alt="Ribbon tag"
-              className="absolute -top-2 -left-2 z-20 w-16 h-16 rotate-[-5deg] transform md:w-24 md:h-24 shadow-lg drop-shadow-burgundy pointer-events-none"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-2 -top-2 z-20 h-16 w-16 rotate-[-5deg] drop-shadow-lg md:h-24 md:w-24"
             />
           )}
         </Link>
 
-        {/* Floating "+1" confirmation over the image — one per click, keyed
-            so repeat adds replay the animation. */}
         {pulse > 0 ? (
           <span
             key={pulse}
@@ -93,27 +84,19 @@ export default function ProductCard({ product }: ProductCardProps) {
         ) : null}
       </div>
 
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
-        {/* 2.75em = exactly 2 lines of leading-snug at any breakpoint, so a
-            longer name doesn't push its price below the neighbours'. */}
-        <h3 className="min-h-[2.75em] font-display text-lg font-bold leading-snug text-ink transition-colors duration-200 group-hover:text-burgundy-700 sm:text-xl">
+      <div className="flex flex-1 flex-col pt-3.5">
+        <span className="text-[13px] font-bold text-copper">{product.category}</span>
+        <h3 className="mt-1 min-h-[2.6em] font-display text-lg font-bold leading-snug text-ink transition-colors duration-200 group-hover:text-burgundy-700 sm:text-xl">
           <Link to={detailsUrl}>{product.name}</Link>
         </h3>
-        <p className="mt-2 text-[13px] leading-relaxed text-muted line-clamp-2 sm:text-sm">{product.shortDescription}</p>
-        <p className="mt-3 font-sans text-base font-bold text-ink tabular-nums">
-          {formatNaira(product.price)}
-        </p>
 
-        {/* mt-auto pins the buttons to the bottom of the (equal-height) card,
-            pt-* keeps a minimum gap when the card has spare space. */}
-        <div className="mt-auto flex flex-col gap-2 pt-4 sm:flex-row sm:gap-2.5 sm:pt-5">
-          <Button to={detailsUrl} variant="ghost" size="sm" className="w-full justify-center sm:w-auto sm:flex-1" ariaLabel={`View details for ${product.name}`}>
-            View
-          </Button>
+        <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+          <strong className="font-sans text-base font-bold text-ink tabular-nums">
+            {formatNaira(product.price)}
+          </strong>
           <Button
             variant="primary"
             size="sm"
-            className="w-full justify-center sm:w-auto sm:flex-1"
             loading={phase === 'loading'}
             onClick={handleAdd}
             ariaLabel={`Add ${product.name} to cart`}
@@ -124,10 +107,7 @@ export default function ProductCard({ product }: ProductCardProps) {
                 Added
               </>
             ) : (
-              <>
-                <CartIcon size={16} />
-                Add
-              </>
+              'Add'
             )}
           </Button>
         </div>

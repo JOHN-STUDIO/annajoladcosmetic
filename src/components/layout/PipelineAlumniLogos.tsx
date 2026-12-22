@@ -1,45 +1,33 @@
-import Reveal from '../ui/Reveal'
-
 const ALUMNI_LOGOS = [
   {
     src: '/images/Alumni Cherie Blair.png',
-    alt: 'Cherie Hair Foundation for Women',
+    alt: 'Cherie Blair Foundation for Women'
   },
   {
     src: '/images/Alumni Mentoring Women in Business.png',
-    alt: 'Mentoring Women in Business',
-  },
+    alt: 'Mentoring Women in Business'
+  }
 ]
 
 /**
- * Site-wide "Alumni partners" section, shown directly under the
- * "Products in the Pipeline" banner and before the footer.
- * Displays two smaller logos side by side with "Alumni" heading above.
+ * "Programme alumna" strip — partner programme logos, shown on the home page.
  */
 export default function PipelineAlumniLogos() {
   return (
-    <section className="bg-bone-100 py-10 sm:py-12">
+    <section className="bg-bone-50 pb-16 sm:pb-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="text-center mb-8">
-            <h3 className="font-display text-2xl font-bold text-ink sm:text-3xl">
-              Alumni
-            </h3>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 items-center justify-center">
-            {ALUMNI_LOGOS.map((logo) => (
-              <div key={logo.src} className="text-center flex flex-col items-center">
-                <img
-                  src={logo.src}
-                  alt={logo.alt}
-                  className="w-full h-auto max-w-xs sm:max-w-sm object-contain mx-auto"
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
-        </Reveal>
+        <div className="flex flex-col items-center gap-10 border-t border-line pt-14 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-16">
+          <h2 className="font-display text-2xl font-bold text-ink">Programme alumna</h2>
+          {ALUMNI_LOGOS.map((logo) => (
+            <img
+              key={logo.src}
+              src={logo.src}
+              alt={logo.alt}
+              loading="lazy"
+              className="h-20 w-auto max-w-[220px] object-contain sm:h-24"
+            />
+          ))}
+        </div>
       </div>
     </section>
   )

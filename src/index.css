@@ -1,48 +1,60 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap");
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Design tokens — Anna J'olad Cosmetics (pink / white / burgundy).
+   Design tokens — Anna J'olad Cosmetics.
    CSS-first theme configuration (Tailwind v4).
+
+   Palette (website redesign brief):
+     wine #611A34 · deep wine #3A0E1F · copper #8F4128 · blush #FBF1ED
+     text #2A1B20 · muted #5C474E · border #EEDFDA · WhatsApp green #0B6B5D
+   Fonts: Playfair Display (headings) · DM Sans (everything else)
 --------------------------------------------------------------------------- */
 @theme {
-  /* Typography — DM Sans (closest free match to Google Sans, as in the
-     brand reference). Bold weights for headings, regular for body. */
-  --font-display: "DM Sans", "Google Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Typography — Playfair Display for display/headings, DM Sans for body. */
+  --font-display: "Playfair Display", ui-serif, Georgia, "Times New Roman", serif;
   --font-sans: "DM Sans", "Google Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  --color-burgundy-50: #fbf3f6;
-  --color-burgundy-100: #f7e9ee;
-  --color-burgundy-200: #efd9e2;
+  /* Wine scale — 700 is the brand wine (#611A34), 900 the deep wine (#3A0E1F). */
+  --color-burgundy-50: #fbf1ed;
+  --color-burgundy-100: #f6e2da;
+  --color-burgundy-200: #eedfda;
   --color-burgundy-300: #e3c2d0;
   --color-burgundy-400: #c98ca8;
   --color-burgundy-500: #a75c82;
   --color-burgundy-600: #7b2143;
   --color-burgundy-700: #611a34;
   --color-burgundy-800: #4c1328;
-  --color-burgundy-900: #390c1e;
+  --color-burgundy-900: #3a0e1f;
 
-  --color-blush-50: #ffffff;
-  --color-blush-100: #ffffff;
-  --color-blush-200: #fbebe8;
-  --color-blush-300: #f5ded8;
-  --color-blush-400: #ebc6bf;
+  /* Blush — the warm pink used for soft section + panel backgrounds. */
+  --color-blush-50: #fdf7f4;
+  --color-blush-100: #fbf1ed;
+  --color-blush-200: #f6e4dc;
+  --color-blush-300: #efd0c4;
+  --color-blush-400: #e6b6a4;
   --color-blush-500: #dc9f97;
 
+  /* Neutrals — bone-50/100 are white, bone-200 is the warm blush panel. */
   --color-bone-50: #ffffff;
   --color-bone-100: #ffffff;
-  --color-bone-200: #f1eeeb;
-  --color-bone-300: #e7e3df;
-  --color-bone-400: #d9d4cf;
+  --color-bone-200: #fbf1ed;
+  --color-bone-300: #f1e4de;
+  --color-bone-400: #e4d2ca;
 
-  --color-ink: #3a2c31;
-  --color-muted: #6e5f62;
-  --color-line: #e9e2d9;
+  /* Copper accent — kickers, prices, step numbers, "coming soon" labels. */
+  --color-copper: #8f4128;
+  --color-copper-light: #f2b9a3;
 
-  --color-whatsapp: #128c7e;
+  --color-ink: #2a1b20;
+  --color-muted: #5c474e;
+  --color-line: #eedfda;
+
+  --color-whatsapp: #0b6b5d;
   --color-whatsapp-bright: #25d366;
 
-  --shadow-card: 0 4px 16px rgba(97, 26, 52, 0.1);
-  --shadow-lift: 0 12px 32px rgba(97, 26, 52, 0.16);
+  --shadow-card: 0 4px 18px rgba(58, 14, 31, 0.08);
+  --shadow-lift: 0 16px 40px rgba(58, 14, 31, 0.14);
 }
 
 /* ---------------------------------------------------------------------------
@@ -115,6 +127,28 @@
 /* Cart drawer slide (transform transition handled by Tailwind classes) */
 .cart-drawer {
   transition: transform 300ms ease;
+}
+
+/* Native <details> accordion with a + / − marker (product detail page). */
+details.accordion > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+details.accordion > summary::-webkit-details-marker {
+  display: none;
+}
+details.accordion > summary::after {
+  content: "+";
+  color: var(--color-copper);
+  font-size: 24px;
+  line-height: 1;
+}
+details.accordion[open] > summary::after {
+  content: "\2212";
 }
 
 /* "+1" confirmation that floats up from the middle of a product image
@@ -204,12 +238,10 @@ html {
 }
 
 /* ---------------------------------------------------------------------------
-   Global boldness lift — every weight sits one step higher than before while
-   keeping the relative hierarchy (body < strong, headings above body, etc.).
-   Weighted utilities (font-* classes) were mapped +1 in the source as well.
+   Typography baseline — Playfair Display headings over DM Sans body.
 --------------------------------------------------------------------------- */
 body {
-  font-weight: 500;
+  font-weight: 400;
 }
 
 h1,
@@ -218,12 +250,13 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 800;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 strong,
 b {
-  font-weight: 800;
+  font-weight: 700;
 }
 
 /* Lock the page to the screen width. Off-canvas elements (like the closed

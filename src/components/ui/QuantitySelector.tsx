@@ -20,22 +20,22 @@ export default function QuantitySelector({
   const increment = () => onChange(Math.min(max, value + 1))
 
   return (
-    <span className="inline-flex items-center gap-1" role="group" aria-label={label}>
+    <span className="inline-flex items-center gap-1.5" role="group" aria-label={label}>
       <button
         type="button"
-        className="grid size-10 place-items-center rounded-[2px] border border-line bg-bone-50 text-ink transition-all duration-200 hover:border-burgundy-500 hover:text-burgundy-700 hover:shadow-card active:scale-90 active:bg-bone-200 disabled:opacity-40 disabled:hover:shadow-none"
+        className="grid size-11 place-items-center rounded-full border border-line bg-bone-50 text-ink transition-all duration-200 hover:border-burgundy-500 hover:text-burgundy-700 active:scale-90 active:bg-bone-200 disabled:opacity-40"
         aria-label="Decrease quantity"
         onClick={decrement}
         disabled={value <= min}
       >
         <MinusIcon size={16} />
       </button>
-      <span className="min-w-12 py-2 text-center font-sans text-sm font-bold tabular-nums" aria-live="polite">
+      <span className="min-w-8 py-2 text-center font-sans text-sm font-bold tabular-nums" aria-live="polite">
         {value}
       </span>
       <button
         type="button"
-        className="grid size-10 place-items-center rounded-[2px] border border-line bg-bone-50 text-ink transition-all duration-200 hover:border-burgundy-500 hover:text-burgundy-700 hover:shadow-card active:scale-90 active:bg-bone-200 disabled:opacity-40 disabled:hover:shadow-none"
+        className="grid size-11 place-items-center rounded-full border border-line bg-bone-50 text-ink transition-all duration-200 hover:border-burgundy-500 hover:text-burgundy-700 active:scale-90 active:bg-bone-200 disabled:opacity-40"
         aria-label="Increase quantity"
         onClick={increment}
         disabled={value >= max}

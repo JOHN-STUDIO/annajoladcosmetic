@@ -32,21 +32,21 @@ const VARIANTS: Record<ButtonVariant, string> = {
   primary:
     'bg-burgundy-700 text-bone-50 hover:bg-burgundy-800 active:bg-burgundy-900 active:scale-[0.97] shadow-card hover:shadow-lift cursor-pointer',
   outline:
-    'border border-burgundy-600 text-burgundy-700 hover:bg-burgundy-600 hover:text-bone-50 active:bg-burgundy-700 active:scale-[0.97] cursor-pointer',
+    'border-[1.5px] border-burgundy-700 text-burgundy-700 bg-transparent hover:bg-burgundy-700 hover:text-bone-50 active:bg-burgundy-800 active:scale-[0.97] cursor-pointer',
   ghost:
     'border border-line text-ink bg-bone-50 hover:border-burgundy-500 hover:text-burgundy-700 active:bg-bone-200 active:scale-[0.97] cursor-pointer',
   whatsapp:
-    'bg-whatsapp text-white hover:bg-[#0E6E5F] active:bg-[#0B5A4E] active:scale-[0.97] shadow-card hover:shadow-lift cursor-pointer'
+    'bg-whatsapp text-white hover:bg-[#095a4f] active:bg-[#074a41] active:scale-[0.97] shadow-card hover:shadow-lift cursor-pointer'
 }
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'h-9 px-4 text-[12px]',
-  md: 'h-11 px-6 text-[13px]',
-  lg: 'h-12 px-8 text-sm'
+  sm: 'min-h-11 px-5 py-2.5 text-[13px]',
+  md: 'min-h-11 px-6 py-3 text-sm',
+  lg: 'min-h-[52px] px-8 py-3.5 text-[15px]'
 }
 
 const BASE =
-  'inline-flex items-center justify-center gap-2 select-none whitespace-nowrap font-sans font-semibold uppercase tracking-[0.08em] transition-[background-color,border-color,color,transform,box-shadow,opacity] duration-200 ease-out rounded-[2px]'
+  'inline-flex items-center justify-center gap-2 select-none whitespace-nowrap font-sans font-bold transition-[background-color,border-color,color,transform,box-shadow,opacity] duration-200 ease-out rounded-full'
 
 function classes(variant: ButtonVariant, size: ButtonSize, className?: string, disabled?: boolean, loading?: boolean): string {
   const state = disabled || loading ? ' opacity-60 pointer-events-none' : ''

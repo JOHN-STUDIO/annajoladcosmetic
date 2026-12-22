@@ -4,7 +4,6 @@ import { useCart } from '../../context/CartContext'
 import { formatNaira } from '../../utils/formatCurrency'
 import QuantitySelector from '../ui/QuantitySelector'
 import ProductImage from '../product/ProductImage'
-import { TrashIcon } from '../ui/icons'
 
 interface CartItemRowProps {
   product: Product
@@ -16,58 +15,46 @@ export default function CartItemRow({ product, quantity }: CartItemRowProps) {
   const lineTotal = product.price * quantity
 
   return (
-    <li className="border-b border-line py-4">
-      <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:gap-4">
-        {/* Image + info (+ remove button on mobile) */}
-        <div className="flex items-start gap-3.5 sm:contents">
+    <li className="flex gap-4 border-b border-line py-5">
+      <Link
+        to={`/product/${product.id}`}
+        className="shrink-0"
+        aria-label={`View ${product.name}`}
+        tabIndex={-1}
+      >
+        <ProductImage
+          src={product.image}
+          alt={product.name}
+          aspect="aspect-square"
+          fit="contain"
+          className="size-20 rounded-[10px] bg-blush-100"
+        />
+      </Link>
+
+      <div className="flex min-w-0 flex-1 flex-col gap-3">
+        {/* Name + line total — name wraps (never hidden), total stays on its own column */}
+        <div className="flex items-start justify-between gap-3">
           <Link
             to={`/product/${product.id}`}
-            className="shrink-0"
-            aria-label={`View ${product.name}`}
-            tabIndex={-1}
+            className="font-sans text-[15px] font-bold leading-snug text-ink hover:text-burgundy-700"
           >
-            <ProductImage
-              src={product.image}
-              alt={product.name}
-              aspect="aspect-square"
-              fit="contain"
-              className="h-20 w-20 rounded-[6px]"
-            />
+            {product.name}
           </Link>
+          <strong className="shrink-0 font-sans text-[15px] font-bold text-ink tabular-nums">
+            {formatNaira(lineTotal)}
+          </strong>
+        </div>
 
-          <div className="min-w-0 flex-1">
-            <Link to={`/product/${product.id}`} className="block truncate font-display text-base font-bold text-ink hover:text-burgundy-700">
-              {product.name}
-            </Link>
-            <p className="mt-1 text-sm text-ink tabular-nums">{formatNaira(product.price)} each</p>
-          </div>
-
+        <div className="flex items-center justify-between gap-3">
+          <QuantitySelector value={quantity} onChange={(qty) => setQuantity(product.id, qty)} />
           <button
             type="button"
-            className="grid size-9 shrink-0 place-items-center rounded-[2px] border border-line text-muted transition-all duration-200 hover:border-burgundy-500 hover:text-burgundy-700 active:scale-90 active:bg-bone-200 sm:hidden"
-            aria-label={`Remove ${product.name} from cart`}
+            className="text-[13px] font-semibold text-muted underline-offset-2 transition-colors hover:text-burgundy-700 hover:underline"
             onClick={() => remove(product.id)}
           >
-            <TrashIcon size={16} />
+            Remove
           </button>
         </div>
-
-        {/* Quantity + line total (own row on mobile, inline on desktop) */}
-        <div className="flex items-center justify-between sm:contents">
-          <QuantitySelector value={quantity} onChange={(qty) => setQuantity(product.id, qty)} />
-          <p className="font-sans text-sm font-bold text-ink tabular-nums sm:w-20 sm:text-right">
-            {formatNaira(lineTotal)}
-          </p>
-        </div>
-
-        <button
-          type="button"
-          className="hidden place-items-center rounded-[2px] border border-line text-muted transition-all duration-200 hover:border-burgundy-500 hover:text-burgundy-700 active:scale-90 active:bg-bone-200 sm:grid sm:size-9"
-          aria-label={`Remove ${product.name} from cart`}
-          onClick={() => remove(product.id)}
-        >
-          <TrashIcon size={16} />
-        </button>
       </div>
     </li>
   )

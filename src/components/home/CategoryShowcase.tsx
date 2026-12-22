@@ -1,57 +1,60 @@
-import { getCategories, products } from '../../data/products'
-import Button from '../ui/Button'
+import { Link } from 'react-router-dom'
+import type { Category } from '../../types'
+import { products } from '../../data/products'
+import { formatNaira } from '../../utils/formatCurrency'
 import Reveal from '../ui/Reveal'
 
-/** Home-page section presenting the three product categories. */
-export default function CategoryShowcase() {
-  const categories = getCategories()
+interface CategoryCard {
+  category: Category
+  image: string
+  /** Offer line, or null to show the product count ("N scents") instead. */
+  offer: string | null
+}
 
+// Category order and tile images follow the home design.
+const CARDS: CategoryCard[] = [
+  { category: 'Lip Care', image: '/images/products/strawberry-kiss.jpeg', offer: 'Free gifts at 4, 7 and 12' },
+  { category: 'Soaps', image: '/images/products/turmeric-goat-milk-soap.jpeg', offer: 'Buy 6, get 1 free' },
+  { category: 'Creams', image: '/images/products/Beauty Deep.jpeg', offer: 'Free gift when you buy 4' },
+  { category: 'Perfume', image: '/images/products/mousuf-1.jpeg', offer: null }
+]
+
+export default function CategoryShowcase() {
   return (
-    <section className="bg-bone-100 py-14 min-[480px]:py-20 sm:py-24">
+    <section className="bg-bone-50 py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-3xl font-bold text-ink sm:text-4xl">
-              Our Collections
-            </h2>
-          </div>
+          <h2 className="font-display text-3xl font-bold text-ink sm:text-4xl">Shop by category</h2>
         </Reveal>
 
-        <div className="mt-10 grid gap-5 min-[480px]:mt-14 min-[480px]:gap-8 md:grid-cols-3">
-          {categories.map((category, index) => {
-            const count = products.filter((product) => product.category === category).length
-            // Promotional offer text per category
-            let offerText = ''
-            if (category === 'Lip Care') {
-              offerText = 'Buy in 4s, 7s, and 12s and get free gifts. The bigger the purchase, the better the free gift'
-            } else if (category === 'Soaps') {
-              offerText = 'Buy 6 soaps and get one free'
-            } else if (category === 'Creams') {
-              offerText = 'Buy 4 and get a free gift'
-            }
+        <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          {CARDS.map((card) => {
+            const inCategory = products.filter((p) => p.category === card.category)
+            const min = inCategory.reduce((lo, p) => Math.min(lo, p.price), Infinity)
             return (
-              <Reveal key={category} delay={index * 80}>
-                <article className="flex h-full flex-col rounded-[8px] border border-line bg-bone-50 p-8 shadow-card transition-shadow duration-300 hover:shadow-lift">
-                  <h3 className="font-display text-2xl font-bold text-ink sm:text-3xl">
-                    {category}
-                  </h3>
-                  <p className="mt-2 text-sm text-muted">
-                    {count} product{count === 1 ? '' : 's'}
-                  </p>
-                  <p className="mt-3 text-sm font-medium">
-                    {offerText}
-                  </p>
-                  <div className="mt-auto pt-8">
-                    <Button
-                      to={`/shop?category=${encodeURIComponent(category)}`}
-                      variant="primary"
-                      className="w-full justify-center"
-                      ariaLabel={`View products in ${category}`}
-                    >
-                      View Products
-                    </Button>
+              <Reveal key={card.category}>
+                <Link
+                  to={`/shop?category=${encodeURIComponent(card.category)}`}
+                  className="group flex flex-col gap-3"
+                  aria-label={`Shop ${card.category}`}
+                >
+                  <div className="overflow-hidden rounded-[16px] border border-line bg-blush-100">
+                    <img
+                      src={card.image}
+                      alt={card.category}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-56 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] sm:h-72"
+                    />
                   </div>
-                </article>
+                  <h3 className="font-display text-xl font-bold text-ink sm:text-2xl">{card.category}</h3>
+                  {Number.isFinite(min) ? (
+                    <span className="text-sm text-muted">From {formatNaira(min)}</span>
+                  ) : null}
+                  <span className="text-[13px] font-bold text-copper">
+                    {card.offer ?? `${inCategory.length} scents`}
+                  </span>
+                </Link>
               </Reveal>
             )
           })}

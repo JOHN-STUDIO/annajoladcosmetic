@@ -17,6 +17,8 @@ export interface ImageSize {
 }
 
 export const imageDimensions: Record<string, ImageSize> = {
+  "/images/Alumni Cherie Blair.png": { width: 356, height: 360 },
+  "/images/Alumni Mentoring Women in Business.png": { width: 512, height: 383 },
   "/images/founder.jpeg": { width: 1040, height: 1080 },
   "/images/hero-1.jpeg": { width: 1014, height: 1080 },
   "/images/hero-2.jpeg": { width: 1080, height: 1080 },

@@ -6,9 +6,9 @@ import Footer from './components/layout/Footer'
 import ScrollToTop from './components/layout/ScrollToTop'
 import CartDrawer from './components/cart/CartDrawer'
 import CartToast from './components/cart/CartToast'
-import PipelineBanner from './components/layout/PipelineBanner'
-import PipelineAlumniLogos from './components/layout/PipelineAlumniLogos'
-import ChristmasCountdown from './components/layout/ChristmasCountdown'
+import ChristmasBar from './components/layout/ChristmasBar'
+import ClosedBar from './components/layout/ClosedBar'
+import MobileBottomBar from './components/layout/MobileBottomBar'
 import { BackgroundMusic } from './components/layout/ChristmasCountdown'
 import HomePage from './pages/HomePage'
 import ShopPage from './pages/ShopPage'
@@ -32,10 +32,11 @@ export default function App() {
   return (
     <CartProvider>
       <ScrollToTop />
+      <ChristmasBar />
+      <ClosedBar />
       <Navbar />
-      <ChristmasCountdown />
       <BackgroundMusic />
-      <main id="main">
+      <main id="main" className="pb-16 lg:pb-0">
         <PageFade>
           <Routes>
             <Route path="/" element={<HomePage />} />
@@ -48,11 +49,10 @@ export default function App() {
           </Routes>
         </PageFade>
       </main>
-      <PipelineBanner />
-      <PipelineAlumniLogos />
       <Footer />
       <CartDrawer />
       <CartToast />
+      <MobileBottomBar />
     </CartProvider>
   )
 }
